@@ -1,0 +1,6 @@
+requests
+googlesearch-python
+playwright
+openai
+python-dotenv
+pydantic

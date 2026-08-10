@@ -1,0 +1,19 @@
+# Ortam değişkenleri ve gizli anahtarlar (BUNU KESİNLİKLE GİTHUB'A ATMAYIN)
+.env
+
+# Veritabanı dosyaları
+*.db
+aydin_cafes.db
+
+# Python önbellek dosyaları
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Sanal ortam (Virtual environment) (Kullanıyorsanız)
+venv/
+env/
+.venv/
+
+# Playwright tarayıcı kalıntıları
+.playwright/
