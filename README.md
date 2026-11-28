@@ -1,129 +1,48 @@
-# 🤖 Yapay Zeka Ajanları Portföyü (AI Agents Portfolio)
+# 🤖 AI Agents Portfolio
 
-Yapay Zeka Ajanları Portföyüme hoş geldiniz! Bu depo, detaylı analitik düşünebilen, kendi kendine plan yapabilen, çeşitli araçlar (tools) kullanabilen ve karmaşık görevleri otonom olarak yürütebilen **Yeni Nesil Yapay Zeka Ajanlarının (AI Agents)** pratik uygulamalarını sergilemektedir. 
+This portfolio contains practical examples of AI agents that plan, use tools, and carry out multi-step tasks. The examples cover single-agent systems, multi-agent coordination, memory, retrieval, human approval, and integrations. They use LangChain, LangGraph, the Model Context Protocol (MCP), ReAct, and retrieval-augmented generation (RAG).
 
-Projelerde **LangChain**, **LangGraph**, **Model Context Protocol (MCP)**, **ReAct Mimarisi** ve **RAG (Retrieval-Augmented Generation)** gibi endüstri standardı framework ve mimariler kullanılmıştır.
+## Projects
 
----
+| Project | Focus |
+| --- | --- |
+| [LangGraph Memory Agent](./1-LangGraph-Memory-Agent/) | SQLite-backed conversation state, PDF analysis, and web research with Tavily |
+| [Multi-Agent Coding System](./2-Multi-Agent-System/) | Developer and tester agents collaborate in an actor–critic loop, with code review, refactoring, and Docker orchestration |
+| [NEXUS Autonomous Enterprise](./3-NEXUS-Autonomous-Enterprise/) | A manager agent delegates research and analysis using structured Pydantic outputs |
+| [Context-Aware RAG Assistant](./4-Context-Aware-RAG-Assistant/) | ChromaDB vector search grounds responses in the user's documents |
+| AWS Multi-Agent News (planned) | A cloud-native design for real-time news collection and a PostgreSQL archive |
+| [Mini Autonomous Agent](./6-AutoGen/) | A ReAct-style loop plans and uses tools such as DuckDuckGo Search |
+| [MCP Examples](./Local_AI_Agents-MCP/) | Python examples exposing APIs and local data, including SQLite, to agents |
+| [ReAct and Reflection Agent](./8-ReAct-Reflection/) | Self-review, error detection, and retries for tool-assisted answers |
+| [Human-in-the-Loop Agent](./human-in-the-loop-langgraph/) | LangGraph notebooks that pause agent actions for human review |
+| [Additional projects](./projects/) | Standalone agent examples, including CityExplorer AI |
 
-## 📋 İçindekiler
+## Technology
 
-- [🎯 Genel Bakış](#-genel-bakış)
-- [📂 Projeler ve Klasör Yapısı](#-projeler-ve-klasör-yapısı)
-- [🛠️ Kullanılan Teknolojiler (Teknoloji Yığını)](#️-kullanılan-teknolojiler-teknoloji-yığını)
-- [🎬 Başlangıç ve Kurulum](#-başlangıç-ve-kurulum)
-- [🤝 Katkıda Bulunma](#-katkıda-bulunma)
-- [📝 Lisans](#-lisans)
+- **Orchestration and frameworks** — LangChain, LangGraph, FastAPI, FastMCP, and Flask
+- **Models** — Google Gemini 2.0 and OpenAI GPT-4o and GPT-4o-mini
+- **Storage** — ChromaDB, PostgreSQL, and SQLite
+- **Tools** — Tavily AI, Beautiful Soup 4, and DuckDuckGo Search
+- **Deployment** — Docker, Docker Compose, and planned AWS services
+- **Languages** — Python 3.9+, with some JavaScript and HTML/CSS
 
----
+## Getting started
 
-## 🎯 Genel Bakış
+1. Clone the repository.
 
-Yapay zeka asistanlarının sadece metin ürettiği günlerden, hedeflere ulaşmak için eyleme geçtiği günlere geçiş yapıyoruz. Bu portföy, tekil ajan mantıklarından (Single-Agent) karmaşık iş gücü hiyerarşilerine (Multi-Agent Systems) kadar geniş bir yelpazede geliştirilmiş sistemleri barındırmaktadır. Her bir klasör, farklı bir yeteneği (Hafıza, Planlama, Araç Kullanımı, Dış Dünya İletişimi) ön plana çıkarmaktadır.
-
----
-
-## 📂 Projeler ve Klasör Yapısı
-
-Depo içerisindeki tüm projeler aşağıda numaralandırılarak veya isimlendirilerek listelenmiştir. Her projenin kendi klasörü içerisinde detaylı bir `README.md` dosyası bulunmaktadır.
-
-### 1. [LangGraph Hafıza Ajanı](./1-LangGraph-Memory-Agent) 🧠
-Kalıcı hafızaya (persistence) ve gelişmiş analiz yeteneklerine sahip LangGraph tabanlı akıllı asistan.
-- **Odak Noktası:** Geçmiş diyalogları unutmayan (SQLite tabanlı State Management) yapı.
-- **Kabiliyetleri:** PDF doküman mimarilerini anlama, Tavily API ile gerçek zamanlı web araştırması.
-
-### 2. [Çok Ajanlı Kod Fabrikası](./2-Multi-Agent-System) 🏭
-Geliştirici ve test uzmanı ajanların işbirliği içinde yazılım ürettiği simülasyon.
-- **Odak Noktası:** Farklı görevlere sahip ajanların birbirini denetlemesi (Actor-Critic).
-- **Kabiliyetleri:** Otomatik kod inceleme, otonom refactoring süreçleri, Docker orkestrasyonu.
-
-### 3. [NEXUS: Otonom Kurumsal Sistem](./3-NEXUS-Autonomous-Enterprise) 🏢
-Hiyerarşik planlama yapabilen, yönetici sıfatlı bir ajanın diğer uzman ajanları koordine ettiği sistem.
-- **Odak Noktası:** Pydantic Structured Outputs ile kesin kuralcı görev dağılımı.
-- **Kabiliyetleri:** Kompleks hedefleri alt görevlere bölme, araştırma ve analiz süreçlerinin otomasyonu.
-
-### 4. [Context-Aware RAG Asistanı](./4-Context-Aware-RAG-Assistant) 📚
-Kendi verileriniz üzerinde bağlamı kaybetmeden gezinmeyi sağlayan LLM entegrasyonu.
-- **Odak Noktası:** Vektör arama tabanlı, halüsinasyonları önleyen Retrieval Augmented Generation mimarisi.
-- **Kabiliyetleri:** ChromaDB ile yüksek hızlı metin aramaları, karmaşık PDF analizleri.
-
-### 5. [AWS Çoklu Ajan Haber Ajansı](./5-AWS-Multi-Agent-News) 📰 *(Geliştirme Aşamasında)*
-Gerçek zamanlı haber üreten ve AWS ortamında yayına hazır olacak şekilde tasarlanan mimari.
-- **Odak Noktası:** Cloud Native, mikroservis odaklı yapı.
-- **Planlanan:** Haber kazıma (web scraping), PostgreSQL medya arşivi.
-
-### 6. [Mini Otonom Yapay Zeka Ajanı (AutoGPT Mantığı)](./6-AutoGen) ⚙️
-Tam otonom olarak `ReAct` (Düşünce ve Eylem) felsefesiyle döngüsel çalışan Mini AutoGPT.
-- **Odak Noktası:** Bir hedefe ulaşana kadar dış dünyadan veri çekme ve kendi kendine plan yapma.
-- **Kabiliyetleri:** Dinamik araç kullanımı (DuckDuckGo Search) ve Reasoning süreçleri.
-
-### 7. [Model Context Protocol (MCP) Uygulamaları](./7-MCP) 🔌
-MCP standardı kullanılarak dış dünya veritabanları (SQLite) ve API'lerinin yapay zekaya açıldığı asistanlar.
-- **Odak Noktası:** Anthropic'in tanıttığı MCP protokolünün pratik, saf Python uygulamaları.
-- **Kabiliyetleri:** Asenkron veri çekme, SQLite gömülü veritabanı ile uzun dönemli (Long-term) etkileşim.
-
-### 8. [ReAct ve Reflection Ajanı](./8-ReAct-Reflection) 🪞
-Bir dil modelinin ürettiği sonucu dış dünyaya sunmadan önce kendi kendine "iç kalite kontrolünden" (Reflection) geçirdiği simülasyon.
-- **Odak Noktası:** Hata payını sıfıra indirmeyi amaçlayan, modelin kendi çıktısını eleştiriye tutma mantığı.
-- **Kabiliyetleri:** Halüsinasyon azaltma, hatalı API dönüşlerini yakalama ve otonom retry (yeniden deneme) mekanizmaları.
-
----
-
-## 🛠️ Kullanılan Teknolojiler (Teknoloji Yığını)
-
-Projelerin geneline yayılan teknolojik altyapı:
-
-- **Orkestrasyon & Frameworks:** LangChain, LangGraph, FastAPI, FastMCP, Flask
-- **Büyük Dil Modelleri (LLM):** Google Gemini 2.0 Serisi, OpenAI GPT-4o & GPT-4o-mini
-- **Hafıza & Veritabanı:** 
-  - Vektör Veritabanı: ChromaDB
-  - İlişkisel Veritabanı: PostgreSQL, SQLite
-- **Özel Araçlar (Tools):** Tavily AI (İnternet Arama), BeautifulSoup4, DuckDuckGo Search
-- **DevOps & Dağıtım:** Docker, Docker Compose, AWS Servisleri (Hazırlık)
-- **Ana Diller:** Python 3.9+, Minimal JavaScript ve HTML/CSS
-
----
-
-## 🎬 Başlangıç ve Kurulum
-
-Her alt proje özerk bir yapıya sahiptir. Seçtiğiniz projenin klasörüne giderek o projeye ait `README.md` dosyasını okuyunuz. 
-
-Genel geçerli adımlar aşağıda belirtilmiştir:
-
-1. **Repoyu Klonlayın:**
    ```bash
    git clone https://github.com/ogulcannarin/AI-Agents-Portfolio.git
    cd AI-Agents-Portfolio
    ```
 
-2. **Gereksinimleri Yükleyin:**
-   İncelemek istediğiniz projenin klasörüne girin (Örn: `cd MCP`) ve bağımlılıkları yükleyin:
-   ```bash
-   pip install -r requirements.txt
-   ```
-   *(Eğer sadece tek bir betik varsa örnek bir sanal ortam oluşturup dosyada istenen kütüphaneleri `pip install` ile manuel kurabilirsiniz.)*
+2. Open the directory of the example you want to run and follow its README. If it includes `requirements.txt`, run `pip install -r requirements.txt`. For a standalone script, install the dependencies listed by the example in a virtual environment.
+3. Define any required API keys in a local `.env`, such as `OPENAI_API_KEY` or `GEMINI_API_KEY`.
+4. Run the example's entry point, typically `python app.py` or `python main.py`.
 
-3. **Çevre Değişkenleri (`.env`):**
-   Uygulamalar büyük oranda OpenAI veya Gemini API anahtarlarına ihtiyaç duyar. Klasörde bir `.env` oluşturup anahtarlarınızı girin:
-   ```env
-   OPENAI_API_KEY=sk-...
-   GEMINI_API_KEY=AIza...
-   ```
+## Contributing
 
-4. **Uygulamayı Başlatın:**
-   `python app.py` veya `python main.py` ile sistemi başlatabilirsiniz.
+Issues, tool ideas, and pull requests are welcome.
 
----
+The portfolio describes its intended license as MIT.
 
-## 🤝 Katkıda Bulunma
-
-Bu repo, Yapay Zeka Ajanları mimarilerinde yeni teknikler keşfetmeyi amaçlayan eğitim odaklı bir portföydür. Hata bildirimleriniz (Issues), yeni araç (Tool) fikirleriniz ve doğrudan katkılarınız (Pull Requests) son derece değerlidir!
-
-## 📝 Lisans
-
-Bu proje, açık kaynak topluluğuna katkı sağlamak amacıyla [MIT Lisansı](LICENSE) altında sunulmaktadır.
-
----
 **Oğulcan Narin** | [GitHub](https://github.com/ogulcannarin) | [LinkedIn](https://linkedin.com/in/ogulcannarin)
-
-⭐ *Eğer projeler yapay zeka serüveninizde ufkunuzu açtıysa github üzerinden yıldız vermeyi unutmayın!* 
